@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản đồ | GrabAir</title>
+<meta name="description" content="Chọn cửa hàng và khách ở Hà Đông, xem drone hay xe máy tới trước.">
+<meta property="og:title" content="Bản đồ | GrabAir">
+<meta property="og:description" content="Chọn cửa hàng và khách ở Hà Đông, xem drone hay xe máy tới trước.">
+<meta property="og:image" content="https://khainq12.github.io/GrabAir/hinh/pho_sang.jpg">
+<link rel="icon" href="hinh/logo.svg">
+<link rel="preload" href="phong/archivo_latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="phong/archivo_viet.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kieu.css?v=12282344">
+</head>
+<body>
+<a class="nhay" href="#noi_dung">Tới phần nội dung</a>
+<header class="dau">
+  <a class="ten" href="index.html"><img src="hinh/logo.svg" alt="" width="36" height="36">GrabAir</a>
+  <nav aria-label="Các trang">
+    <a href="index.html">Trang chủ</a>
+    <a href="cach-giao.html">Cách giao</a>
+    <a href="ban-do.html" aria-current=page>Bản đồ</a>
+    <a href="doi-tac.html">Đối tác</a>
+    <a href="du-an.html">Dự án</a>
+  </nav>
+</header>
+<main id="noi_dung">
+<section class="trang_bd">
+  <div class="dk">
+    <h1>Drone hay xe máy tới trước?</h1>
+    <p class="dan">Chọn cửa hàng và chỗ khách ở, cả hai cùng xuất phát.</p>
+    <fieldset><legend>Cửa hàng ở</legend><div id="chon_ch"></div></fieldset>
+    <fieldset><legend>Khách ở gần</legend><div id="chon_kh"></div></fieldset>
+    <div class="dua" aria-hidden="true">
+      <div class="lan"><span>GrabAir</span><div class="thanh" id="t_air"></div><b id="p_air"></b></div>
+      <div class="lan"><span>Xe máy</span><div class="thanh" id="t_xe"></div><b id="p_xe"></b></div>
+    </div>
+    <p id="ket" role="status"></p>
+    <button id="lai" type="button">Chạy lại</button>
+    <p class="nho">Vị trí cửa hàng, trung tâm, tủ và vùng cấm bay là ví dụ. Bản đồ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+  </div>
+  <div class="ban_do"><svg id="bd" viewBox="0 0 1000 820" role="img" aria-label="Bản đồ Hà Đông: shipper mang hàng từ cửa hàng tới trung tâm, drone bay từ trung tâm tới tủ nhận hàng"></svg></div>
+</section>
+<section class="phan">
+  <h2>Chín tuyến đã tính</h2>
+  <p class="dan" style="margin-top:1rem">Bấm một dòng để xem tuyến đó chạy trên bản đồ. Số màu xanh là cách nhanh hơn ít nhất một phút.</p>
+  <table class="bang xep"><thead><tr><th>Từ cửa hàng tới khách</th><th>GrabAir</th><th>Xe máy đi thẳng</th><th>Nên chọn</th></tr></thead><tbody id="bang"></tbody></table>
+  <p class="nho" style="margin-top:1.4rem">Phần mềm của đội tính, tạm lấy xe máy 15 km/giờ, drone 43 km/giờ, 2 phút nhận hàng ở trung tâm. Chưa đo ngoài thực tế. Tính từ lúc shipper cầm hàng rời cửa hàng tới lúc hàng vào tủ (GrabAir) hoặc tới nhà khách (xe máy).</p>
+</section>
+</main>
+<footer class="chan">
+  <p><b>Đội AViS SkyLink, Học viện Công nghệ Bưu chính Viễn thông</b><br>GrabAir là dự án sinh viên dự thi P-Innovation 2027, không phải sản phẩm của hãng gọi xe hay sàn mua sắm nào. Ảnh trên trang là ảnh minh hoạ ý tưởng.</p>
+  <nav aria-label="Các trang, cuối trang">
+    <a href="index.html">Trang chủ</a>
+    <a href="cach-giao.html">Cách giao</a>
+    <a href="ban-do.html" aria-current=page>Bản đồ</a>
+    <a href="doi-tac.html">Đối tác</a>
+    <a href="du-an.html">Dự án</a>
+  </nav>
+</footer>
+<script src="du_lieu.js?v=12282344"></script>
+<script src="ban_do.js?v=12282344"></script>
+</body>
+</html>

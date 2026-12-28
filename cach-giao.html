@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách giao | GrabAir</title>
+<meta name="description" content="Đi theo một đơn hàng từ cửa hàng, qua trung tâm, lên drone, tới tủ gần nhà.">
+<meta property="og:title" content="Cách giao | GrabAir">
+<meta property="og:description" content="Đi theo một đơn hàng từ cửa hàng, qua trung tâm, lên drone, tới tủ gần nhà.">
+<meta property="og:image" content="https://khainq12.github.io/GrabAir/hinh/pho_sang.jpg">
+<link rel="icon" href="hinh/logo.svg">
+<link rel="preload" href="phong/archivo_latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="phong/archivo_viet.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kieu.css?v=12282344">
+</head>
+<body>
+<a class="nhay" href="#noi_dung">Tới phần nội dung</a>
+<header class="dau tren_canh">
+  <a class="ten" href="index.html"><img src="hinh/logo.svg" alt="" width="36" height="36">GrabAir</a>
+  <nav aria-label="Các trang">
+    <a href="index.html">Trang chủ</a>
+    <a href="cach-giao.html" aria-current=page>Cách giao</a>
+    <a href="ban-do.html">Bản đồ</a>
+    <a href="doi-tac.html">Đối tác</a>
+    <a href="du-an.html">Dự án</a>
+  </nav>
+</header>
+<main id="noi_dung">
+<section class="chuyen">
+  <canvas aria-hidden="true"></canvas>
+  <ol>
+    <li><div><h1>Đi theo một đơn hàng</h1><p>Bạn ốm, cần thuốc, mà đường đang tắc. Bạn đặt trong ứng dụng quen dùng và chọn giao bằng drone.</p><p class="nho">Cuộn xuống để hộp hàng màu cam lên đường.</p></div></li>
+    <li class="bo"><div><h2>Shipper lấy ở cửa hàng</h2><p>Shipper nhận thuốc rồi mang tới trung tâm gần đó, không phải băng qua cả quận.</p><p class="nho">Đoạn chạy xe tối đa 3 km.</p></div></li>
+    <li><div><h2>Hàng lên nóc nhà</h2><p>Trung tâm cân hàng và gắn vào drone. Chưa có hàng hoặc pin không đủ cho cả chuyến thì drone chưa cất cánh.</p><p class="nho">Mỗi drone chở tối đa 1,5 kg.</p></div></li>
+    <li class="tren"><div><h2>Drone vòng qua vùng cấm</h2><p>Cột màu hồng là nơi không được bay vào. Phần mềm tìm đường tránh trước khi bay, và tìm lại nếu giữa chuyến có vùng cấm mới.</p><p class="nho">Đoạn bay tối đa 5 km.</p></div></li>
+    <li><div><h2>Đúng ô sáng đèn</h2><p>Drone thả hàng xuống tủ. Bạn nhận tin báo kèm mã QR, ra quét là ô của bạn mở.</p><p class="nho">Tủ cách nhà bạn không quá 500 m.</p></div></li>
+  </ol>
+</section>
+
+<section class="nhan_hang">
+  <img src="hinh/tu_sang.jpg" width="1600" height="901" loading="lazy" alt="Tủ nhận hàng trong sân chung cư, drone đang hạ hộp hàng màu cam xuống nóc tủ">
+  <div>
+    <h2>Chưa ra lấy ngay cũng được</h2>
+    <p>Bận thì nhờ shipper mang từ tủ về tận nhà. Còn nếu quên:</p>
+    <ol class="gio">
+      <li><b>Còn 30 phút</b><span>Ứng dụng nhắc bạn. Bạn xin thêm 60 phút được một lần.</span></li>
+      <li><b>Hết 120 phút</b><span>Mã QR hết hạn, nhân viên tới thu hồi để trả chỗ cho đơn khác.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="phan">
+  <h2>Khi chuyến bay gặp chuyện</h2>
+  <table class="bang xep"><thead><tr><th>Chuyện gì</th><th>Drone và phần mềm làm gì</th></tr></thead><tbody>
+    <tr><th scope="row">Có vùng cấm mới giữa đường</th><td>Tìm đường vòng ngay trên không. Không còn đường thì quay về trung tâm gần nhất.</td></tr>
+    <tr><th scope="row">Pin không đủ để bay tiếp</th><td>Về trung tâm gần nhất. Đơn chuyển lại cho shipper.</td></tr>
+    <tr><th scope="row">Mất sóng</th><td>Đứng chờ tối đa 2 phút, sau đó tự bay về trung tâm.</td></tr>
+    <tr><th scope="row">Tủ hết chỗ</th><td>Báo không nhận từ lúc bạn hỏi, trước khi đặt đơn.</td></tr>
+  </tbody></table>
+  <p class="nho" style="margin-top:1.4rem">Các tình huống này đã chạy thử bằng drone ảo trên phần mềm. Số phút và quãng đường là mức đội tạm đặt.</p>
+</section>
+</main>
+<footer class="chan">
+  <p><b>Đội AViS SkyLink, Học viện Công nghệ Bưu chính Viễn thông</b><br>GrabAir là dự án sinh viên dự thi P-Innovation 2027, không phải sản phẩm của hãng gọi xe hay sàn mua sắm nào. Ảnh trên trang là ảnh minh hoạ ý tưởng.</p>
+  <nav aria-label="Các trang, cuối trang">
+    <a href="index.html">Trang chủ</a>
+    <a href="cach-giao.html" aria-current=page>Cách giao</a>
+    <a href="ban-do.html">Bản đồ</a>
+    <a href="doi-tac.html">Đối tác</a>
+    <a href="du-an.html">Dự án</a>
+  </nav>
+</footer>
+<script src="thu_vien/three.min.js?v=12282344"></script>
+<script src="canh.js?v=12282344"></script>
+<script src="cach_giao.js?v=12282344"></script>
+</body>
+</html>
