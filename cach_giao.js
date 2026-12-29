@@ -32,7 +32,8 @@ function tien_do() {                                          // mỗi bước t
 let u = tien_do(), thay = true, cho = 0, luc = 0;
 function nhip(nay = performance.now()) {
   cho = 0; if (!thay) return;
-  const d = tien_do(), dt = Math.min(80, nay - luc); luc = nay; u += (d - u) * (IT_DONG ? 1 : 1 - Math.exp(-dt / 130));   // máy nhanh hay chậm đều đuổi theo như nhau if (Math.abs(d - u) < .0002) u = d;
+  const d = tien_do(), dt = Math.min(80, nay - luc); luc = nay; u += (d - u) * (IT_DONG ? 1 : 1 - Math.exp(-dt / 130)); 
+  if (Math.abs(d - u) < .0002) u = d;                         // máy nhanh hay chậm đều đuổi theo như nhau
   c.ve(u, may_quay(u), IT_DONG ? 0 : undefined);
   if (!IT_DONG) dat_lich();
 }

@@ -1,6 +1,6 @@
 // Bản đồ đầu trang. Vị trí, đường bay và số phút nằm trong du_lieu.js, do phần mềm điều phối tính sẵn.
 const $ = id => document.getElementById(id), SVG = 'http://www.w3.org/2000/svg';
-const MAU = {xanh: '#00704A', cam: '#D95F0E', hop: '#F58A2B', bay: '#1B5AA6', muc: '#16261F', cam_bay: '#A3216B', xe: '#6F7F77'};
+const MAU = {xanh: '#1D3F6E', cam: '#F05A1A', hop: '#FF6525', bay: '#2459AA', muc: '#09192D', cam_bay: '#A3216B', xe: '#7D8B9E'};
 const GIAY_MOI_PHUT = .42, IT_DONG = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const so = v => v.toLocaleString('vi', {maximumFractionDigits: 1});
 let chon = {ch: 0, kh: 1}, don, bat_dau = 0, khung_hinh = 0, dong = {};
@@ -16,7 +16,7 @@ const nhom = id => ve('g', {id}, $('bd'));
 
 // ---- Nền: đường, sông, vùng cấm, trung tâm, tủ ----
 function ve_nen() {
-  const g = nhom('nen'), KIEU = {nuoc: ['#C5DBE8', '#C5DBE8', 1], song: ['none', '#ADCDE0', 6], nho: ['none', '#D3DCD5', 3], lon: ['none', '#fff', 8]};
+  const g = nhom('nen'), KIEU = {nuoc: ['#C5DBE8', '#C5DBE8', 1], song: ['none', '#ADCDE0', 6], nho: ['none', '#D3DBE6', 3], lon: ['none', '#fff', 8]};
   for (const k of ['nuoc', 'song', 'nho', 'lon']) if (DL.net[k]) ve('path', {d: DL.net[k], fill: KIEU[k][0], stroke: KIEU[k][1], 'stroke-width': KIEU[k][2], 'stroke-linejoin': 'round'}, g);
   for (const v of DL.cam) {
     ve('circle', {cx: v.xy[0], cy: v.xy[1], r: v.r, fill: MAU.cam_bay, 'fill-opacity': .12, stroke: MAU.cam_bay, 'stroke-width': 3, 'stroke-dasharray': '7 6'}, g);
@@ -111,7 +111,7 @@ for (const d of DL.don) {
   const r = document.createElement('tr'), air = d.nhan && d.tong < d.xe_may - 1, xe = !d.nhan || d.xe_may < d.tong - 1;
   r.className = 'duoc'; r.tabIndex = 0;
   r.innerHTML = `<th scope="row">${DL.ch[d.ch].ten} tới ${DL.kh[d.kh].ten}</th><td data-c="GrabAir" class="so ${air ? 'thang' : ''}">${d.nhan ? so(d.tong) + ' phút' : 'Không bay, quá 5 km'}</td><td data-c="Xe máy" class="so ${xe ? 'thang' : ''}">${so(d.xe_may)} phút</td><td>${air ? 'Để drone bay' : xe ? 'Shipper giao thẳng' : 'Ngang nhau, shipper giao thẳng'}</td>`;
-  const mo = () => { for (const k of ['ch', 'kh']) { chon[k] = d[k]; document.getElementsByName(k)[d[k]].checked = true; } dung_don(); chay(); scrollTo({top: 0}); };
+  const mo = () => { for (const k of ['ch', 'kh']) { chon[k] = d[k]; document.getElementsByName(k)[d[k]].checked = true; } dung_don(); chay(); scrollTo({top: document.querySelector('.trang_bd').offsetTop}); };
   r.onclick = mo; r.onkeydown = e => { if (e.key === 'Enter') mo(); };
   $('bang').append(r);
 }
