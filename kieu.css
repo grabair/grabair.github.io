@@ -22,7 +22,7 @@ em{font-style:normal;color:var(--orange)}
 .bar,footer .wrap,.appbar{justify-content:space-between}
 header{position:absolute;inset:0 0 auto;z-index:3;background:linear-gradient(#061426bc,transparent);color:white}
 .bar{height:88px;border-bottom:1px solid #ffffff40}
-.logo{width:165px;height:auto}
+.logo{width:204px;height:auto}
 nav{gap:clamp(20px,3vw,48px);font-size:16px;font-weight:540}
 nav a:hover,.contact:hover,.ghost:hover,footer a:hover{color:#ff925d}
 .contact{gap:16px;font-weight:610;font-size:16px}
@@ -105,7 +105,7 @@ dialog button{padding:6px 14px}dialog form{text-align:right}
 footer .wrap{padding:42px 0;gap:22px;font-size:15px}
 footer p{margin:0;color:#bdcad9}
 @media(max-width:1100px){
-.wrap{width:91%}.logo{width:138px}.bar{height:75px}nav{font-size:15px;gap:20px}.hero{min-height:600px}.hero>img{object-position:42% center}.intro{padding:125px 0 60px}.intro p{width:48%}.actions{gap:18px}.rail button{gap:12px}.track button{font-size:14px}.track button:before{margin-right:6px}.rail button svg{width:32px}
+.wrap{width:91%}.logo{width:178px}.bar{height:75px}nav{font-size:15px;gap:20px}.hero{min-height:600px}.hero>img{object-position:42% center}.intro{padding:125px 0 60px}.intro p{width:48%}.actions{gap:18px}.rail button{gap:12px}.track button{font-size:14px}.track button:before{margin-right:6px}.rail button svg{width:32px}
 }
 @media(max-width:900px){
 #menu{display:grid;place-items:center;width:42px;height:42px;margin-left:12px}
@@ -115,7 +115,7 @@ h1{font-size:5.6vw}.hero{min-height:550px}.hero>img{object-position:44% center}.
 .journey{grid-template-columns:1fr 1fr}#mock{padding:16px;width:92%}.method{font-size:14px}.actions{font-size:15px}footer .wrap{flex-wrap:wrap}
 }
 @media(max-width:720px){
-body{font-size:16px}.wrap{width:89%}.logo{width:114px}.contact{font-size:13px;gap:7px}.contact svg{width:16px}#menu{margin:0 -8px 0 6px}
+body{font-size:16px}.wrap{width:89%}.logo{width:146px}.contact{font-size:13px;gap:7px}.contact svg{width:16px}#menu{margin:0 -8px 0 6px}
 .hero{display:block;padding-top:clamp(278px,77vw,460px);background:#06162c}
 .hero>img{width:100%;height:clamp(300px,83vw,494px);object-position:88% center;padding-top:55px}
 .hero:after{bottom:auto;height:clamp(300px,83vw,494px);background:linear-gradient(#06162c 0%,#06162c 12%,transparent 39%,transparent 63%,#06162c 100%)}
@@ -124,7 +124,7 @@ body{font-size:16px}.wrap{width:89%}.logo{width:114px}.contact{font-size:13px;ga
 .split,.title,.journey,.apiGrid,#partner .wrap{grid-template-columns:1fr;gap:22px}.split{padding-bottom:44px}.section{padding:56px 0}h2{font-size:clamp(32px,8.7vw,46px)}.track{grid-template-columns:1fr 1fr;margin:32px 0 12px;gap:0 10px}.track button{display:block;text-align:left;padding:12px 0;font-size:13px}.track button:before{font-size:11px}.stage{min-height:310px}.story{padding:8px 22px 30px}.story p{margin-top:12px}.method{padding:12px 8px}.method small{font-size:11px}.apiGrid,figure{margin-top:28px}.viec_api li{padding-left:36px}
 footer .wrap{align-items:start;flex-direction:column}.note,figcaption{font-size:13px}select{margin-left:6px;padding:10px;font-size:14px}
 }
-@media(max-width:400px){.intro .actions{font-size:13px}.intro .btn{padding:13px 11px}.track button:before{display:none}.logo{width:100px}.contact{font-size:12px}.intro .actions{gap:12px}}
+@media(max-width:400px){.intro .actions{font-size:13px}.intro .btn{padding:13px 11px}.track button:before{display:none}.logo{width:128px}.contact{font-size:12px}.intro .actions{gap:12px}}
 
 /* ==== Phần thêm của đội: các trang riêng, khu phố 3D, bản đồ ==== */
 @view-transition{navigation:auto}

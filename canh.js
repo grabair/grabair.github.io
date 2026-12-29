@@ -89,15 +89,18 @@ function bang(chu, rong, cao, nen, mau, co = .62) {
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
   return new T.Mesh(new T.PlaneGeometry(rong, cao), new T.MeshLambertMaterial({map: t}));
 }
-const LOGO = new Path2D('M1 73 56 6H75L92 73H71L60 28 25 73ZM35 73 58 45 62 61 52 73Z');
+const LOGO_A = new Path2D('M1 73 56 6H75L92 73H71L60 28 25 73ZM35 73 58 45 62 61 52 73Z'), LOGO_DRONE = new Path2D('M135 112 224 112 236 100 147 100ZM288 112 377 112 389 100 300 100ZM169 120 198 120 204 135.7 220 141.8 232 128 292 128 304 141.8 320 135.7 326 120 355 120 347 147.5 306 165 293 179.5 231 179.5 218 165 177 147.5ZM238.5 143.7 285.5 143.7 276 159.8 248 159.8ZM200.5 167.5 218 175 194.5 217 175 217ZM323.5 167.5 306 175 329.5 217 349 217Z'), LOGO_HOP = new Path2D('M222.3 189.7 252 189.7 252 217 262 211.6 272 217 272 189.7 301.7 189.7 301.7 252.5 222.3 252.5Z');
 function bang_logo(rong, cao, nen = '#09192D', chu = '#FFFFFF') {       // biển có logo, vẽ lại bằng nét của tệp logo
   const c = document.createElement('canvas'); c.width = 1024; c.height = Math.round(1024 * cao / rong);
   const g = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
   const ve = () => {
-    const h = c.height * .62, k = h / 80; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = nen; g.fillRect(0, 0, c.width, c.height);
-    g.font = `800 ${h * 1.02}px Archivo, "Segoe UI", Arial, sans-serif`; const r = 94 * k + h * .16 + g.measureText('GrabAir').width, x = (c.width - r) / 2, y = (c.height - h) / 2;
-    g.setTransform(k, 0, 0, k, x, y); g.fillStyle = '#FF6525'; g.fill(LOGO, 'evenodd');
-    g.setTransform(1, 0, -.14, 1, x + 94 * k + h * .16, y + 73 * k); g.fillStyle = chu; g.textBaseline = 'alphabetic'; g.fillText('GrabAir', 0, 0); t.needsUpdate = true;
+    const h = c.height * .44, k = h / 67, d = h * 1.2 / 152.5, y = c.height / 2 + h / 2; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = nen; g.fillRect(0, 0, c.width, c.height);
+    g.font = `800 ${h / .686}px Archivo, "Segoe UI", Arial, sans-serif`; g.textBaseline = 'alphabetic';
+    const o = [254 * d, h * .2, g.measureText('Grab').width, 91 * k + h * .1, g.measureText('ir').width]; let x = (c.width - o.reduce((a, b) => a + b)) / 2;
+    g.setTransform(d, 0, 0, d, x - 135 * d, c.height / 2 - 176.2 * d); g.fillStyle = chu; g.fill(LOGO_DRONE, 'evenodd'); g.fillStyle = '#FF6525'; g.fill(LOGO_HOP);
+    x += o[0] + o[1]; g.setTransform(1, 0, -.11, 1, x, y); g.fillStyle = chu; g.fillText('Grab', 0, 0);
+    x += o[2]; g.setTransform(k, 0, 0, k, x + h * .04, y - 73 * k); g.fillStyle = '#FF6525'; g.fill(LOGO_A, 'evenodd');
+    x += o[3]; g.setTransform(1, 0, -.11, 1, x, y); g.fillStyle = chu; g.fillText('ir', 0, 0); t.needsUpdate = true;
   };
   ve(); document.fonts.load('800 40px Archivo', 'GrabAir').then(ve).catch(() => {});      // chữ tải xong thì vẽ lại
   return new T.Mesh(new T.PlaneGeometry(rong, cao), new T.MeshLambertMaterial({map: t}));
