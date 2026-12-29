@@ -219,3 +219,24 @@ fieldset :checked+span{background:var(--navy);color:#fff}fieldset :focus-visible
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* ==== Trang chủ: đội làm chủ gì, bốn cách hợp tác ==== */
+.lam_chu{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:end;padding:clamp(56px,6vw,96px) 0 clamp(36px,4vw,60px)}
+.lam_chu p{color:#c4d0df;max-width:34em}
+.tu_lam{margin-top:24px}
+.tu_lam li{padding:11px 0;border-top:1px solid #ffffff2e;font-weight:560}
+.split .tinh_trang{margin-top:0;padding-top:12px;border-top:1px solid #ffffff2e;font-size:15px;color:#ffb08c}
+.hop_tac{display:grid;grid-template-columns:5fr 7fr;gap:7%;align-items:start}
+.dau_ht{position:sticky;top:40px}
+.dau_ht img{width:112%;max-width:none;margin:28px 0 0 -8%}
+.bon_cach li{display:grid;grid-template-columns:1fr 1fr;gap:4px 6%;padding:32px 0;border-top:1px solid var(--ke)}
+.bon_cach li:first-child{border-top:3px solid var(--orange)}
+.bon_cach li:last-child{border-bottom:1px solid var(--ke)}
+.bon_cach h3{font-size:clamp(23px,2vw,31px);grid-row:1/4}
+.bon_cach p{color:var(--xam)}
+.bon_cach small{font-size:15px;font-weight:620;margin-top:10px}
+.bon_cach .textlink{justify-self:start;margin-top:12px}
+.nen_trang{background:#fff}
+.nen_trang .journey{background:var(--paper)}
+@media(max-width:1000px){.hop_tac{grid-template-columns:1fr;gap:32px}.dau_ht{position:static;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4%}.dau_ht img{width:100%;margin:0}}
+@media(max-width:720px){.lam_chu,.dau_ht{grid-template-columns:1fr;gap:16px}.dau_ht img{width:86%;margin:auto}.bon_cach li{grid-template-columns:1fr;padding:24px 0;gap:8px}.bon_cach h3{grid-row:auto}.bon_cach small,.bon_cach .textlink{margin-top:4px}}

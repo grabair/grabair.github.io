@@ -2,9 +2,12 @@
 (() => {
 const $=s=>document.querySelector(s)
 const solutions=[
- ['tu','Trạm drone và tủ thông minh','Ở trung tâm, nhân viên cân hàng và gắn lên drone. Ở nơi nhận, hệ thống giữ sẵn một ngăn tủ cho đơn. Khách quét mã QR trong ứng dụng quen dùng để mở đúng ngăn.'],
- ['trung_tam','Drone giao hàng','Drone bay chặng từ trung tâm tới tủ gần khách. Phần mềm kiểm tra cân nặng và pin trước khi cho bay. Giới hạn đang thử là 2,5 kg mỗi kiện và 5 km mỗi chặng.'],
- ['dieu_phoi','Nền tảng điều hành bay','Phần mềm chọn trung tâm và drone, tìm đường bay tránh vùng cấm và theo dõi từng chuyến. Giữa chuyến có thay đổi, phần mềm tìm đường khác hoặc cho drone quay về.']
+ ['tu','Trạm drone và tủ thông minh','Ở trung tâm, nhân viên cân hàng và gắn lên drone. Ở nơi nhận, hệ thống giữ sẵn một ngăn tủ cho đơn. Khách quét mã QR trong ứng dụng quen dùng để mở đúng ngăn.',
+  ['Mẫu tủ nhiều ngăn và mạch mở khoá','Mã QR dùng một lần, hết giờ là hết hạn','Quy trình nhắc khách và thu hồi hàng'],'Phần mềm mở tủ đã chạy. Tủ mẫu đang làm.'],
+ ['trung_tam','Drone giao hàng','Drone bay chặng từ trung tâm tới tủ gần khách. Phần mềm kiểm tra cân nặng và pin trước khi cho bay. Giới hạn đang thử là 2,5 kg mỗi kiện và 5 km mỗi chặng.',
+  ['Thiết kế drone chở và thả kiện hàng','Bộ điều khiển và linh kiện phổ biến, dễ thay','Cách nối drone của hãng khác vào cùng hệ thống'],'Cổng nối drone đã chạy với drone ảo. Drone thật đang phát triển.'],
+ ['dieu_phoi','Nền tảng điều hành bay','Phần mềm chọn trung tâm và drone, tìm đường bay tránh vùng cấm và theo dõi từng chuyến. Giữa chuyến có thay đổi, phần mềm tìm đường khác hoặc cho drone quay về.',
+  ['Thuật toán chọn drone và tìm đường tránh vùng cấm','Cổng kết nối cho ứng dụng và cho drone','Dữ liệu đơn hàng, chuyến bay nằm ở máy chủ của đội'],'Đã chạy trọn một đơn với drone ảo. Mã nguồn để mở.']
 ]
 let da_mo=false
 const rail=document.querySelectorAll('.rail button')
@@ -13,12 +16,14 @@ rail.forEach((button,i)=>button.onclick=()=>{
  rail.forEach(b=>b.setAttribute('aria-expanded',open&&b===button))
  $('#panel').hidden=!open
  if(!open)return
- const [image,title,body]=solutions[i]
+ const [image,title,body,tu_lam,tinh_trang]=solutions[i]
  $('#solutionPic').src='hinh/'+image+'.webp'
  $('#solutionPic').alt=title
  $('#solutionPic').style.objectFit=i===2?'contain':'cover'
  $('#solutionTitle').textContent=title
  $('#solutionText').textContent=body
+ $('#tu_lam').replaceChildren(...tu_lam.map(v=>Object.assign(document.createElement('li'),{textContent:v})))
+ $('#tinh_trang').textContent=tinh_trang
  $('#solutionLink').href=i===2?'du-an.html':'cach-giao.html'
  $('#solutionLink').firstChild.nodeValue=i===2?'Xem màn hình điều phối ':'Xem trong hành trình đơn hàng '
  if(da_mo&&$('#panel').getBoundingClientRect().bottom>innerHeight)$('#giai-phap').scrollIntoView()

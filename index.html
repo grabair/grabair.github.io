@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09192D">
 <title>GrabAir, giao hàng bằng drone ngay trên ứng dụng của bạn</title>
-<meta name="description" content="Dịch vụ giao hàng nhanh bằng drone, gắn thêm vào ứng dụng đặt hàng có sẵn. Gồm trạm giao nhận, drone và phần mềm điều hành bay.">
+<meta name="description" content="Đội tự phát triển trạm, drone và phần mềm điều hành bay. Đối tác mua, thuê hoặc gắn thẳng vào ứng dụng giao nhận đang dùng.">
 <meta property="og:title" content="GrabAir, giao hàng bằng drone ngay trên ứng dụng của bạn">
-<meta property="og:description" content="Dịch vụ giao hàng nhanh bằng drone, gắn thêm vào ứng dụng đặt hàng có sẵn. Gồm trạm giao nhận, drone và phần mềm điều hành bay.">
+<meta property="og:description" content="Đội tự phát triển trạm, drone và phần mềm điều hành bay. Đối tác mua, thuê hoặc gắn thẳng vào ứng dụng giao nhận đang dùng.">
 <meta property="og:image" content="https://khainq12.github.io/GrabAir/hinh/chia_se.jpg">
-<link rel="icon" href="hinh/bieu_tuong.svg?v=12290953">
+<link rel="icon" href="hinh/bieu_tuong.svg?v=12291006">
 <link rel="apple-touch-icon" href="hinh/bieu_tuong_180.png">
 <link rel="preload" href="phong/archivo_latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="phong/archivo_viet.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="kieu.css?v=12290953">
+<link rel="stylesheet" href="kieu.css?v=12291006">
 </head>
 <body id="top">
 <a class="nhay" href="#noi_dung">Tới phần nội dung</a>
@@ -25,7 +25,7 @@
 <symbol id="radar" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><path d="M20 20 32 8M20 11a9 9 0 1 0 9 9M20 4v3m0 26v3M4 20h3m26 0h3"/><circle cx="20" cy="20" r="2"/></symbol>
 </defs></svg>
 <header class=""><div class="wrap bar">
-<a href="index.html"><img src="hinh/logo_toi.svg?v=12290953" alt="GrabAir, trang chủ" class="logo" width="204" height="37"></a>
+<a href="index.html"><img src="hinh/logo_toi.svg?v=12291006" alt="GrabAir, trang chủ" class="logo" width="204" height="37"></a>
 <nav id="nav" aria-label="Các trang"><a href="index.html#giai-phap">Giải pháp</a><a href="cach-giao.html">Cách giao</a><a href="ban-do.html">Bản đồ</a><a href="du-an.html">Dự án</a></nav>
 <a class="contact" href="doi-tac.html">Dành cho đối tác <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M1 6h22M1 17h22"/></svg></button>
@@ -34,11 +34,12 @@
 <section class="hero">
 <img src="hinh/bia.webp" width="1920" height="800" alt="Drone GrabAir chở kiện hàng màu cam bay trên Hà Nội lúc chạng vạng" fetchpriority="high">
 <div class="wrap intro"><h1>Giao bằng drone<br>ngay trên ứng dụng<br><em>của bạn.</em></h1>
-<p>Dịch vụ giao hàng nhanh, gắn thêm vào ứng dụng đặt hàng có sẵn. Shipper đưa hàng tới trung tâm gần cửa hàng, drone bay tới tủ thông minh gần người nhận.</p>
-<div class="actions"><a href="cach-giao.html" class="btn">Đi theo một đơn hàng <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="ghost" href="ban-do.html">Thử trên bản đồ</a></div>
+<p>Đội tự phát triển trạm, drone và phần mềm điều hành bay. Bạn mua, thuê, hoặc gắn thẳng vào ứng dụng giao nhận đang dùng.</p>
+<div class="actions"><a href="#hop-tac" class="btn">Xem bốn cách hợp tác <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="ghost" href="cach-giao.html">Đi theo một đơn hàng</a></div>
 </div>
 </section>
-<section id="giai-phap" class="night" aria-label="Ba dịch vụ cốt lõi của GrabAir">
+<section id="giai-phap" class="night" aria-labelledby="lam_chu">
+<div class="wrap lam_chu"><h2 id="lam_chu">Làm chủ từ mặt đất<br>tới bầu trời</h2><p>Ba phần ghép thành một dịch vụ, đội không phụ thuộc vào hệ thống của một hãng drone nào. Bấm từng phần để xem đội tự làm gì.</p></div>
 <div class="wrap rail">
 <button aria-expanded="false" aria-controls="panel"><svg aria-hidden="true"><use href="#locker"/></svg>Trạm giao nhận<span aria-hidden="true">+</span></button>
 <button aria-expanded="false" aria-controls="panel"><svg aria-hidden="true"><use href="#air"/></svg>Drone giao hàng<span aria-hidden="true">+</span></button>
@@ -46,10 +47,23 @@
 </div>
 <div id="panel" hidden><div class="wrap split">
 <img id="solutionPic" alt="" src="hinh/tu.webp" width="1200" height="900">
-<div aria-live="polite"><h2 id="solutionTitle"></h2><p id="solutionText"></p><a id="solutionLink" class="textlink" href="cach-giao.html">Xem trong hành trình đơn hàng <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div aria-live="polite"><h2 id="solutionTitle"></h2><p id="solutionText"></p><ul id="tu_lam" class="tu_lam"></ul><p id="tinh_trang" class="tinh_trang"></p><a id="solutionLink" class="textlink" href="cach-giao.html">Xem trong hành trình đơn hàng <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div></div>
 </section>
-<section id="flow" class="wrap section">
+<section id="hop-tac" class="wrap section hop_tac">
+<div class="dau_ht"><h2>Mua, thuê, hay gắn vào ứng dụng của bạn</h2>
+<img src="hinh/drone.webp" width="1200" height="800" loading="lazy" alt="Drone GrabAir thân trắng, mang kiện hàng màu cam"></div>
+<div>
+<ul class="bon_cach">
+<li><h3>Gắn vào ứng dụng giao nhận</h3><p>Khách có thêm lựa chọn drone ngay lúc đặt. Ứng dụng giữ khách, giá và shipper, GrabAir lo chặng bay.</p><small>Dành cho ứng dụng như Green SM, Grab</small><a class="textlink" href="doi-tac.html">Xem cách kết nối <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><h3>Dùng nền tảng điều hành bay</h3><p>Đã có drone thì dùng riêng phần mềm: chọn drone cho từng chuyến, tránh vùng cấm, theo dõi pin, xử lý sự cố.</p><small>Dành cho đơn vị đang có đội drone</small><a class="textlink" href="du-an.html">Xem màn hình điều phối <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><h3>Thuê drone</h3><p>Trả phí theo tháng hoặc theo tuyến. Drone, bảo trì và phần mềm đi cùng nhau, không phải bỏ vốn mua máy.</p><small>Dành cho bệnh viện, khu công nghiệp, chuỗi cửa hàng</small></li>
+<li><h3>Mua drone</h3><p>Nhận drone giao hàng kèm phần mềm điều hành và hướng dẫn vận hành để tự khai thác tuyến riêng.</p><small>Dành cho đơn vị muốn tự vận hành lâu dài</small></li>
+</ul>
+<p class="note">Hai cách đầu đã chạy thử trên máy tính với drone ảo và một ứng dụng mẫu. Thuê và mua drone là hướng đi tiếp theo, mở khi drone đã bay thử và đủ giấy phép. GrabAir chưa hợp tác với Green SM, Grab hay hãng nào khác.</p>
+</div>
+</section>
+<section class="nen_trang"><div id="flow" class="wrap section">
 <div class="title"><h2>Từ lúc đặt đơn đến khi mở tủ</h2>
 <div><p>Thử một đơn từ cửa hàng gần PTIT tới tủ AEON Mall Hà Đông. Đổi tình huống để xem ứng dụng nhận được trả lời gì.</p>
 <label for="condition">Tình huống</label><select id="condition"><option value="ok">Tủ nhận còn chỗ</option><option value="full">Tủ nhận đã đầy</option></select></div></div>
@@ -70,7 +84,7 @@
 <div class="controls"><button id="prev" aria-label="Bước trước" disabled><svg aria-hidden="true"><use href="#arrow"/></svg></button><button id="next">Bước tiếp theo <svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
 </div>
 <p class="note">Số liệu từ phần mềm mô phỏng của đội. 14 phút gồm 6,5 phút shipper chạy xe và 7,5 phút ở trung tâm và bay, chưa đo ngoài thực tế.</p>
-</section>
+</div></section>
 <section class="so_hai"><div class="wrap section">
   <div>
     <h2>Gần thì đi xe máy. Xa thì hãy bay.</h2>
@@ -91,8 +105,8 @@
 <div><p>GrabAir đang tìm đối tác đầu tiên để cùng chọn tuyến, chỗ đặt trung tâm và tủ, cách bàn giao hàng. Dự án chưa nối thiết bị thật và chưa có phép bay ngoài trời.</p>
 <div class="actions"><a href="ban-do.html" class="btn">Xem tuyến mô phỏng <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="ghost" href="https://github.com/khainq12/GrabAir">Xem mã nguồn trên GitHub <svg aria-hidden="true"><use href="#out"/></svg></a></div></div></div></section>
 </main>
-<footer><div class="wrap"><a href="index.html"><img class="logo" src="hinh/logo_toi.svg?v=12290953" alt="GrabAir, trang chủ" width="204" height="37" loading="lazy"></a><p>Đội AViS SkyLink, Học viện Công nghệ Bưu chính Viễn thông, P-Innovation 2027.<br>Dự án sinh viên độc lập, không thuộc hãng gọi xe hay sàn mua sắm nào. Ảnh thiết bị là minh hoạ ý tưởng.</p><a href="#top">Về đầu trang</a></div></footer>
-<script src="chung.js?v=12290953"></script>
-<script src="trang_chu.js?v=12290953"></script>
+<footer><div class="wrap"><a href="index.html"><img class="logo" src="hinh/logo_toi.svg?v=12291006" alt="GrabAir, trang chủ" width="204" height="37" loading="lazy"></a><p>Đội AViS SkyLink, Học viện Công nghệ Bưu chính Viễn thông, P-Innovation 2027.<br>Dự án sinh viên độc lập, không thuộc hãng gọi xe hay sàn mua sắm nào. Ảnh thiết bị là minh hoạ ý tưởng.</p><a href="#top">Về đầu trang</a></div></footer>
+<script src="chung.js?v=12291006"></script>
+<script src="trang_chu.js?v=12291006"></script>
 </body>
 </html>
