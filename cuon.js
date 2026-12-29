@@ -6,8 +6,16 @@ const kep = x => Math.min(1, Math.max(0, x)), em = x => x * x * (3 - 2 * x);
 
 const DOC = innerWidth < innerHeight * .8;                                               // màn hình dọc thì dùng bản quay dọc
 if (DOC) video.poster = video.poster.replace('.webp', '_doc.webp');
-// Video chỉ tải khi sắp cuộn tới và chỉ chạy khi đang nhìn thấy. Máy bật tiết kiệm dữ liệu thì giữ ảnh tĩnh.
-if (!IT_DONG && !navigator.connection?.saveData) new IntersectionObserver(([e]) => { if (e.isIntersecting) { video.src ||= video.dataset[DOC ? 'doc' : 'ngang']; video.play().catch(() => {}); } else video.pause(); }, {rootMargin: '60% 0px'}).observe(san);
+// Video tải ngầm sau khi trang hiện xong, đủ dữ liệu mới chạy nên mạng yếu cũng không khựng; trong lúc chờ là ảnh khung đầu.
+// Chỉ chạy khi đang nhìn thấy. Máy bật tiết kiệm dữ liệu thì giữ ảnh tĩnh.
+if (!IT_DONG && !navigator.connection?.saveData) {
+  let thay = false, du = false;
+  const chay = () => { if (thay && du) video.play().catch(() => {}); else video.pause(); };
+  const tai = () => { video.preload = 'auto'; video.src = video.dataset[DOC ? 'doc' : 'ngang']; };
+  video.addEventListener('canplaythrough', () => { du = true; chay(); }, {once: true});
+  if (document.readyState === 'complete') tai(); else addEventListener('load', tai);
+  new IntersectionObserver(([e]) => { thay = e.isIntersecting; chay(); }, {rootMargin: '10% 0px'}).observe(san);
+}
 if (IT_DONG) return;
 
 san.classList.add('dong'); chong.classList.add('xep'); the.forEach((t, i) => t.style.setProperty('--i', i));
