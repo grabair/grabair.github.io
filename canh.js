@@ -241,6 +241,13 @@ function tao(cv, cd = {}) {
   const ve_vet = (duong, n, hinh, mau, y) => { const m = new T.InstancedMesh(hinh, new T.MeshBasicMaterial({color: mau}), n); for (let i = 0; i < n; i++) { const t = (i + .5) / n, p = duong.getPointAt(t), h = duong.getTangentAt(t); tam.position.copy(p); tam.position.y += y; tam.rotation.set(0, -Math.atan2(h.z, h.x), 0); tam.scale.set(1, 1, 1); tam.updateMatrix(); m.setMatrixAt(i, tam.matrix); } m.frustumCulled = false; canh.add(m); return m; };
   const vet_bo = ve_vet(DUONG_BO, 9, new T.BoxGeometry(1.25, .1, .42), CAM, .16), vet_bay = ve_vet(DUONG_BAY, 58, new T.SphereGeometry(.2, 10, 8), BAY, -.2);
 
+  // Nhìn từ xa thì khó biết drone ở trước hay trong vùng cấm, nên chiếu đường bay xuống đất (chỉ khi cd.chieu_dat)
+  let vet_dat = null, day_roi = null;
+  if (cd.chieu_dat) {
+    const phang = new T.CatmullRomCurve3(DUONG_BAY.getSpacedPoints(60).map(p => V(p.x, 0, p.z)).filter(p => p.x > .5 && p.x < 46));
+    vet_dat = ve_vet(phang, 26, new T.BoxGeometry(1.15, .12, .5), BAY, .3); vet_dat.dau = .5; vet_dat.cuoi = 46;
+    day_roi = new T.Mesh(new T.BoxGeometry(.14, 1, .14), new T.MeshBasicMaterial({color: BAY, transparent: true, opacity: .55})); canh.add(day_roi);
+  }
   const nhin = V(0, 0, 0), h = V(0, 0, 0);
   let truoc = 0, dem = 0;
   may.shadowMap.autoUpdate = false;                            // bóng đổ rất tốn, ba khung hình mới vẽ lại một lần
@@ -266,6 +273,7 @@ function tao(cv, cd = {}) {
     dr.position.copy(q); if (b > 0 && b < 1) dr.position.y += Math.sin(gio * 2.2) * .12; dr.rotation.set(0, Math.atan2(h.x, h.z), 0); dr.hang.visible = l >= 1 && !toi;
     const quayc = b > 0 && b < 1; dr.canh.forEach((c, i) => { c.rotation.y = quayc ? gio * 40 * (i % 2 ? 1 : -1) : i; });
     vet_bay.count = Math.round(58 * t);
+    if (vet_dat) { const k = kep((q.x - vet_dat.dau) / (vet_dat.cuoi - vet_dat.dau)); vet_dat.count = Math.round(26 * k); day_roi.visible = k > 0 && k < 1; day_roi.scale.y = Math.max(.1, q.y - 2.6); day_roi.position.set(q.x, (q.y - 2.6) / 2, q.z); }
     // Chặng 4: hàng xuống ô tủ, đèn cam, cửa mở
     const r = phan(u, PHA.bay + .022, .985); if (r > 0 && r < 1) goi_le.position.set(ux + 1.08 * em(r), 6.2 - em(r) * 3.6, uz + 1.9);
     den_o.material.opacity = phan(u, .975, .99); o_nhan.rotation.y = 1.5 * em(phan(u, .985, 1)); o_nhan.position.x = ux + 1.08 + .99 * (1 - Math.cos(o_nhan.rotation.y)); o_nhan.position.z = uz + 1.3 + .99 * Math.sin(o_nhan.rotation.y);
@@ -277,7 +285,7 @@ function tao(cv, cd = {}) {
   let R = 1, C = 1;
   function co() { R = cv.clientWidth || 1; C = cv.clientHeight || 1; may.setSize(R, C, false); quay.aspect = R / C; }
   co();
-  return {ve, co, cho: {shipper: () => sp.position, drone: () => dr.position}, may};
+  return {ve, co, cho: {shipper: () => sp.position, drone: () => dr.position}, may, chieu: (x, y, z) => { h.set(x, y, z).project(quay); return [(h.x + 1) / 2 * R, (1 - h.y) / 2 * C]; }};
 }
 window.Canh = {tao, PHA};
 })();
