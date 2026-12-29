@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s)
 // ảnh, kiểu đặt ảnh, tên, mô tả, những gì đội làm, tình trạng, liên kết
 const solutions=[
  ['trung_tam','','Drone giao hàng','Drone bay chặng từ trung tâm tới tủ gần khách. Giới hạn đang thử là 2,5 kg mỗi kiện và 5 km mỗi chặng.',
-  ['Thiết kế drone chở và thả kiện hàng','Bộ điều khiển và linh kiện phổ biến, dễ thay','Cách nối drone của hãng khác vào cùng hệ thống'],'Đã chạy với drone ảo. Drone thật đang phát triển.','cach-giao.html','Xem drone trong một chuyến giao'],
+  ['Thiết kế drone chở và thả kiện hàng','Bộ điều khiển và linh kiện phổ biến, dễ thay','Cách nối drone của hãng khác vào cùng hệ thống'],'Drone đã bay thử trong sân. Chưa chở hàng và chưa nối với phần mềm.','du-an.html#bay-thu','Xem video bay thử'],
  ['noc_trung_tam','','Trung tâm có chỗ sạc','Shipper mang hàng tới đây. Nhân viên cân hàng, gắn lên drone. Drone đỗ ở trung tâm thì được sạc để chờ chuyến sau.',
   ['Quy trình cân và gắn hàng lên drone','Đủ pin cho cả chuyến mới cho cất cánh','Drone tự về trung tâm gần nhất khi có sự cố'],'Việc sạc và cất cánh đã chạy trong phần mềm mô phỏng. Bãi đáp và chỗ sạc thật chưa dựng.','ban-do.html','Xem các trung tâm trên bản đồ'],
  ['tu','','Tủ nhận hàng','Tủ đặt gần chỗ khách ở. Drone đáp xuống nóc tủ, thả hàng vào ngăn đã giữ cho đơn, khách có 2 tiếng để ra lấy.',

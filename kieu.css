@@ -80,7 +80,7 @@ ol,ul{margin:0;padding:0;list-style:none}
 .viec_api li:before{counter-increment:item;content:'0' counter(item);position:absolute;left:0;top:25px;color:#ff8954;font-family:monospace}
 .viec_api li b{display:block;font-size:21px;margin-bottom:5px;color:white}
 figure{margin-top:48px}
-figure img{width:100%;border:1px solid #dce4ee}
+figure img{width:100%;border:1px solid #dce4ee}figure video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#09192D}#bay-thu{scroll-margin-top:90px}
 dialog{padding:12px;border:0;max-width:96%;max-height:95%;background:var(--navy);color:white}
 dialog::backdrop{background:#061728df}
 dialog button{padding:6px 14px}dialog form{text-align:right}
